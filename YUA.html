@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>For Ayushi ♥</title>
+  <meta name="description" content="A little love letter for Ayushi." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg1:#0f1020; --bg2:#1a0f2e; --bg3:#2a0f4a; --glow:#ff8bd6; --pink:#ff5ea9; --rose:#ff2b6a; --accent:#ffd1e8; --card:#140d23; --white:#fff;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; color:var(--white);
+      background: radial-gradient(1200px 700px at 20% 10%, rgba(255,94,169,.08), transparent 60%),
+                  radial-gradient(1000px 600px at 80% 20%, rgba(255,139,214,.10), transparent 60%),
+                  linear-gradient(160deg,var(--bg1),var(--bg2) 40%,var(--bg3));
+      font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+      overflow-x:hidden;
+    }
+    .container{
+      max-width:1000px; margin:0 auto; padding: clamp(16px, 3vw, 32px);
+    }
+    header{
+      display:flex; align-items:center; justify-content:space-between; gap:16px; margin-top:8px;
+    }
+    .brand{display:flex; align-items:center; gap:12px}
+    .logo{
+      width:52px; height:52px; border-radius:16px; display:grid; place-items:center; font-size:28px;
+      background: radial-gradient(circle at 30% 30%, var(--pink), var(--rose));
+      box-shadow:0 10px 30px rgba(255,46,124,.45), inset 0 0 12px rgba(255,255,255,.25);
+    }
+    .title{font-family:"Great Vibes", cursive; font-size:42px; letter-spacing:.5px; text-shadow:0 2px 18px rgba(255,139,214,.35)}
+    .date{opacity:.7; font-weight:600}
+
+    .card{
+      margin-top:28px; background:rgba(20,13,35,.65); border:1px solid rgba(255,255,255,.06);
+      border-radius:24px; padding: clamp(18px, 4vw, 36px); position:relative; overflow:hidden;
+      box-shadow:0 20px 60px rgba(0,0,0,.35), 0 0 0 1px rgba(255,255,255,.02) inset;
+      backdrop-filter: blur(8px);
+    }
+    .card:before{
+      content:""; position:absolute; inset:-2px; border-radius:26px; padding:2px;
+      background: linear-gradient(120deg, transparent, rgba(255,139,214,.25), transparent);
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor; mask-composite: exclude;
+    }
+    .headline{
+      font-size: clamp(28px, 4.2vw, 56px); line-height:1.05; margin:0 0 8px;
+      font-weight: 800; letter-spacing: .4px;
+    }
+    .sub{opacity:.85; margin:0 0 18px; font-weight:600}
+
+    .typewriter{
+      font-size: clamp(16px, 2.2vw, 20px); line-height:1.75; opacity:.95;
+      white-space: pre-wrap; min-height: 180px;
+    }
+
+    .controls{ display:flex; flex-wrap:wrap; gap:10px; margin-top:18px }
+    .btn{
+      appearance:none; border:none; cursor:pointer; padding:12px 16px; border-radius:14px; font-weight:700;
+      color:#1b0e28; background:linear-gradient(180deg,#ffd8ee,#ffb2da);
+      box-shadow: 0 8px 20px rgba(255,139,214,.35); transition: transform .12s ease, box-shadow .2s ease;
+    }
+    .btn:hover{ transform: translateY(-1px); box-shadow:0 10px 26px rgba(255,139,214,.45)}
+    .btn.secondary{ background:linear-gradient(180deg,#e7deff,#c9b6ff)}
+
+    footer{margin:28px 0 8px; opacity:.7; text-align:center}
+
+    .hearts{ pointer-events:none; position:fixed; inset:0; overflow:hidden; z-index:0 }
+    .heart{ position:absolute; font-size: 18px; color: var(--accent); opacity:.85; filter: drop-shadow(0 6px 10px rgba(255,46,124,.25));}
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(1) rotate(0deg); opacity: .0 }
+      10% {opacity: .9}
+      100% { transform: translateY(-120vh) scale(1.6) rotate(12deg); opacity: 0 }
+    }
+
+    .mini{
+      margin-top:18px; display:grid; gap:12px; grid-template-columns: 1fr;
+    }
+    .quote{
+      background: rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.08); border-radius:18px; padding:14px 16px;
+      display:flex; align-items:center; gap:12px; font-weight:600; opacity:.95
+    }
+    .rose{ width:18px; height:18px; display:inline-block; }
+
+    .divider{ height:1px; background:linear-gradient(90deg, transparent, rgba(255,255,255,.18), transparent); margin: 18px 0 }
+
+    @media (max-width:480px){
+      header{flex-direction:column; align-items:flex-start}
+      .title{font-size:38px}
+      .logo{width:48px; height:48px}
+    }
+  </style>
+</head>
+<body>
+  <div class="hearts" id="hearts"></div>
+
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo" aria-hidden="true">♥</div>
+        <div>
+          <div class="title">For Ayushi</div>
+          <div class="date" id="today"></div>
+        </div>
+      </div>
+      <button class="btn secondary" id="spawn">Release Hearts</button>
+    </header>
+
+    <section class="card" role="main" aria-label="Love Letter">
+      <h1 class="headline">To the one who makes my days brighter</h1>
+      <p class="sub">A short note from my heart to you, Ayushi.</p>
+
+      <div id="letter" class="typewriter" aria-live="polite"></div>
+
+      <div class="controls">
+        <button class="btn" id="play">Play</button>
+        <button class="btn secondary" id="pause">Pause</button>
+        <button class="btn secondary" id="restart">Restart</button>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="mini">
+        <div class="quote">💌 From school hallways to endless Instagram chats, every moment with you feels like a little story I want to keep forever.</div>
+        <div class="quote">🌙 You are not just part of my life, Ayushi—you are the best part of it.</div>
+      </div>
+    </section>
+
+    <footer>
+      Made with love and a silly amount of CSS. Click anywhere to release more hearts. ✨
+    </footer>
+  </div>
+
+  <script>
+    const today = new Date();
+    const fmt = today.toLocaleDateString(undefined, { year:'numeric', month:'long', day:'numeric' });
+    document.getElementById('today').textContent = fmt;
+
+    const text = `Ayushi,\n\nFrom the day we met in school, you’ve been someone I can never forget. I still love how easily we talk on Instagram—those late-night chats, those silly jokes, and the way you always make me smile.\n\nYou are the reason even ordinary days feel special. I love the way you listen, the way you care, and the way your laughter feels like home.\n\nI don’t need fancy words or promises to say it—just this: I love you, Ayushi, more than I can explain, and I’m so lucky to call you mine.`;
+
+    const letterEl = document.getElementById('letter');
+    let i = 0; let playing = false; let raf;
+    const speed = 22;
+
+    function type(){
+      if(!playing) return;
+      if(i <= text.length){
+        letterEl.textContent = text.slice(0, i);
+        i++;
+        raf = setTimeout(type, speed);
+      } else {
+        burstHearts(24);
+      }
+    }
+
+    document.getElementById('play').addEventListener('click', ()=>{ if(!playing){ playing = true; type(); }});
+    document.getElementById('pause').addEventListener('click', ()=>{ playing = false; clearTimeout(raf); });
+    document.getElementById('restart').addEventListener('click', ()=>{ playing = false; clearTimeout(raf); i = 0; letterEl.textContent = ''; playing = true; type(); });
+
+    setTimeout(()=>{ playing = true; type(); }, 700);
+
+    const hearts = document.getElementById('hearts');
+    function makeHeart(x){
+      const el = document.createElement('div');
+      el.className = 'heart';
+      el.textContent = '❤';
+      const size = 12 + Math.random()*24;
+      el.style.left = (x ?? Math.random()*100) + 'vw';
+      el.style.bottom = '-40px';
+      el.style.fontSize = size + 'px';
+      el.style.animation = `floatUp ${6 + Math.random()*5}s linear`;
+      hearts.appendChild(el);
+      setTimeout(()=> el.remove(), 12000);
+    }
+    function burstHearts(n){
+      for(let j=0;j<n;j++){
+        setTimeout(()=> makeHeart(), j*80);
+      }
+    }
+
+    document.body.addEventListener('click', (e)=>{
+      const vw = (e.clientX / window.innerWidth) * 100;
+      for(let j=0;j<8;j++) setTimeout(()=> makeHeart(vw + (Math.random()*8-4)), j*70);
+    });
+    document.getElementById('spawn').addEventListener('click', ()=> burstHearts(14));
+  </script>
+</body>
+</html>
